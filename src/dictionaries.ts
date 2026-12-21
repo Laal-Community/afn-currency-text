@@ -1,4 +1,4 @@
-import { Dictionary, Language } from "./types";
+import type { Dictionary, ExtraWords, Language } from "./types.js";
 
 /**
  * Dictionaries tailored for Afghan legal and financial documents.
@@ -101,5 +101,25 @@ export const dictionaries: { [key in Language]: Dictionary } = {
     currency: "افغانۍ",
     decimal: "پول",
     zero: "صفر",
+  },
+};
+
+/**
+ * Extra words for options (`only`, `complete`, `allowNegative`), plain-number
+ * fractions and ordinals. Pashto wording follows the forms used in Afghan
+ * official documents; native-speaker review is welcome.
+ */
+export const extraWords: { [key in Language]: ExtraWords } = {
+  da: {
+    negative: "منفی",
+    only: "فقط",
+    complete: "تمام",
+    hundredths: "صدم",
+  },
+  pa: {
+    negative: "منفي",
+    only: "فقط",
+    complete: "تمام",
+    hundredths: "سلمه",
   },
 };
