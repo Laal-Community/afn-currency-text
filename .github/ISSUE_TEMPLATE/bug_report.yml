@@ -1,0 +1,36 @@
+name: Bug report
+description: Something does not work or returns a wrong result
+labels: [bug]
+body:
+  - type: textarea
+    id: call
+    attributes:
+      label: Code
+      description: "The exact call, e.g. numberToWords(15500, 'pa', { only: true })"
+      render: js
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual output
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected output
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: "1.1.0"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Node 22 / Chrome 131 / bundler"
