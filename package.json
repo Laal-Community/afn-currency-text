@@ -1,7 +1,7 @@
 {
   "name": "afn-currency-text",
-  "version": "1.0.0",
-  "description": "Convert numbers to legal Afghan Afghani (AFN) words in Dari and Pashto. Perfect for invoices, banking, and legal documents. Supports decimals (puls).",
+  "version": "1.0.1",
+  "description": "Convert numbers to Afghan Afghani (AFN) words in Dari and Pashto for invoices, banking, and official documents. Supports decimals (puls).",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
@@ -9,13 +9,13 @@
   ],
   "scripts": {
     "build": "rimraf dist && tsc",
-    "prepare": "npm run build",
+    "prepublishOnly": "npm test && npm run build",
     "test": "jest",
     "test:watch": "jest --watch"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/homayounmmdy/afn-currency-text.git"
+    "url": "git+https://github.com/Laal-Community/afn-currency-text.git"
   },
   "keywords": [
     "afghan",
@@ -32,22 +32,27 @@
     "legal-documents",
     "puls",
     "typescript",
-    "legacy",
-    "ie-compatible",
-    "es5",
     "accounting"
   ],
   "author": {
-    "name": "Homayoun Mohammadi",
-    "username": "homayounmmdy",
-    "email": "homayoun763@gmail.com",
-    "url": "https://github.com/homayounmmdy"
+    "name": "Laal Community",
+    "url": "https://github.com/Laal-Community"
   },
+  "contributors": [
+    {
+      "name": "Homayoun Mohammadi",
+      "email": "homayoun763@gmail.com",
+      "url": "https://github.com/homayounmmdy"
+    }
+  ],
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/homayounmmdy/afn-currency-text/issues"
+    "url": "https://github.com/Laal-Community/afn-currency-text/issues"
   },
-  "homepage": "https://github.com/homayounmmdy/afn-currency-text#readme",
+  "homepage": "https://github.com/Laal-Community/afn-currency-text#readme",
+  "engines": {
+    "node": ">=18"
+  },
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/node": "^26.1.0",
