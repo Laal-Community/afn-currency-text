@@ -1,47 +1,90 @@
 name: CI / Testing
 
-# This workflow will trigger on pushes and pull requests to the main/master branches
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: ["main", "master"]
   pull_request:
-    branches: [ "main", "master" ]
+    branches: ["main", "master"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
-    name: Run Tests on Node ${{ matrix.node-version }}
+    name: Test on Node ${{ matrix.node-version }}
     runs-on: ubuntu-latest
-
-    # We test on multiple Node versions to ensure maximum compatibility
     strategy:
       fail-fast: false
       matrix:
         node-version: [18.x, 20.x, 22.x, 24.x]
-
     steps:
-      # 1. Check out the repository code
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Set up the Node.js environment
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-          cache: 'npm' # Caches dependencies to speed up future runs
+          cache: "npm"
 
-      # 3. Install dependencies (npm ci is faster and stricter than npm install for CI)
       - name: Install dependencies
         run: npm ci
 
-      # 4. Run the Jest test suite
-      - name: Run tests
-        run: npm test
+      - name: Type-check sources and tests
+        run: npm run typecheck
 
-      # 5. Ensure the TypeScript compiles successfully
+      - name: Run tests
+        run: npx jest --ci
+
+      - name: Build package (ESM + CJS)
+        run: npm run build
+
+      - name: Pack smoke test (require + import + types)
+        run: npm run smoke
+
+  quality:
+    name: Lint, format, coverage and size
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      - name: Check formatting (Prettier)
+        run: npm run format:check
+
+      - name: Tests with coverage thresholds
+        run: npx jest --ci --coverage
+
+      - name: Coverage summary
+        if: always()
+        run: |
+          if [ -f coverage/coverage-summary.json ]; then
+            node -e '
+              const t = require("./coverage/coverage-summary.json").total;
+              const rows = ["lines", "statements", "functions", "branches"]
+                .map((k) => `| ${k} | ${t[k].pct}% | ${t[k].covered}/${t[k].total} |`);
+              console.log(["### Coverage", "", "| Metric | % | Covered |", "| :-- | --: | --: |", ...rows].join("\n"));
+            ' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Build package
         run: npm run build
 
-      # 6. Smoke-test the compiled output on this Node version
-      - name: Smoke test compiled output
-        run: node -e "const m = require('./dist'); const out = m.numberToWords('1,234.5', 'da') + ' | ' + m.default(BigInt(1000000000000), 'pa'); console.log(out); if (!out.includes('پنجاه پول') || !out.includes('ټریلیون')) process.exit(1);"
+      - name: Size budget (size-limit)
+        run: npm run size
