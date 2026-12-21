@@ -7,6 +7,14 @@
 export type Language = 'da' | 'pa';
 
 /**
+ * Amount accepted by numberToWords.
+ * - number: non-negative, finite, at most Number.MAX_SAFE_INTEGER.
+ * - string: digits with optional decimal part (see README for accepted formats).
+ * - bigint: non-negative integer.
+ */
+export type Amount = number | string | bigint;
+
+/**
  * Interface defining the structure of a language dictionary.
  * Contains all the necessary words and grammar rules for number conversion.
  */

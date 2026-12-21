@@ -14,8 +14,9 @@ jobs:
 
     # We test on multiple Node versions to ensure maximum compatibility
     strategy:
+      fail-fast: false
       matrix:
-        node-version: [18.x, 20.x]
+        node-version: [18.x, 20.x, 22.x, 24.x]
 
     steps:
       # 1. Check out the repository code
@@ -37,6 +38,10 @@ jobs:
       - name: Run tests
         run: npm test
 
-      # 5. Ensure the TypeScript compiles successfully to legacy JS
+      # 5. Ensure the TypeScript compiles successfully
       - name: Build package
         run: npm run build
+
+      # 6. Smoke-test the compiled output on this Node version
+      - name: Smoke test compiled output
+        run: node -e "const m = require('./dist'); const out = m.numberToWords('1,234.5', 'da') + ' | ' + m.default(BigInt(1000000000000), 'pa'); console.log(out); if (!out.includes('پنجاه پول') || !out.includes('ټریلیون')) process.exit(1);"

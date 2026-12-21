@@ -4,10 +4,16 @@ import { Dictionary, Language } from "./types";
  * Dictionaries tailored for Afghan legal and financial documents.
  * Contains the word mappings for Dari ('da') and Pashto ('pa').
  *
- * Note: Pashto hundreds use Zero Width Non-Joiner (ZWNJ) for correct typography.
- * Pashto scales use 'هزار' (Hazar) for legal compliance instead of spoken 'زر' (Zar).
+ * Notes on Pashto spelling:
+ * - Hundreds 200-900 consistently use the form "<digit word> + ZWNJ (U+200C) + سوه"
+ *   (e.g. "دوه‌سوه", "پنځه‌سوه"). 100 is "سل".
+ * - Scales use the formal 'هزار' (Hazar) instead of spoken 'زر' (Zar).
+ * - Trillion uses 'ټریلیون' (with Pashto ټ), the spelling used in standard Pashto writing.
+ *
+ * The largest supported scale is trillion, so the maximum amount is
+ * 999,999,999,999,999.99 (15 integer digits).
  */
-export var dictionaries: { [key in Language]: Dictionary } = {
+export const dictionaries: { [key in Language]: Dictionary } = {
   da: {
     ones: ["", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه"],
     teens: [
@@ -46,7 +52,7 @@ export var dictionaries: { [key in Language]: Dictionary } = {
       "هشتصد",
       "نهصد",
     ],
-    scales: ["", "هزار", "میلیون", "میلیارد"],
+    scales: ["", "هزار", "میلیون", "میلیارد", "تریلیون"],
     conjunction: " و ",
     currency: "افغانی",
     decimal: "پول",
@@ -58,7 +64,7 @@ export var dictionaries: { [key in Language]: Dictionary } = {
       "لس",
       "یوولس",
       "دولس",
-      "دیارس",
+      "دیارلس",
       "څوارلس",
       "پنځلس",
       "شپاړس",
@@ -83,14 +89,14 @@ export var dictionaries: { [key in Language]: Dictionary } = {
       "سل",
       "دوه‌سوه",
       "درې‌سوه",
-      "څلورسوه",
-      "پنځوسوه",
-      "شپږسوه",
+      "څلور‌سوه",
+      "پنځه‌سوه",
+      "شپږ‌سوه",
       "اووه‌سوه",
       "اته‌سوه",
       "نه‌سوه",
     ],
-    scales: ["", "هزار", "میلیون", "میلیارد"], // 'هزار' is used in formal/legal Pashto instead of 'زر'
+    scales: ["", "هزار", "میلیون", "میلیارد", "ټریلیون"], // 'هزار' is used in formal/legal Pashto instead of 'زر'
     conjunction: " او ",
     currency: "افغانۍ",
     decimal: "پول",
