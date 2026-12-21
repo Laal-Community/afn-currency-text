@@ -1,32 +1,33 @@
 # afn-currency-text
 
-> 🇦🇫 Convert numbers to legal Afghan Afghani (AFN) wording in Dari and Pashto. Perfect for invoices, banking, and official documents.
+> 🇦🇫 Convert numbers to Afghan Afghani (AFN) wording in Dari and Pashto, for invoices, banking, and official documents.
 
 [![npm version](https://img.shields.io/npm/v/afn-currency-text.svg)](https://www.npmjs.com/package/afn-currency-text)
-[![license](https://img.shields.io/npm/l/afn-currency-text.svg)](https://github.com/homayounmmdy/afn-currency-text/blob/main/LICENSE)
+[![license](https://img.shields.io/npm/l/afn-currency-text.svg)](https://github.com/Laal-Community/afn-currency-text/blob/main/LICENSE)
 [![npm downloads](https://img.shields.io/npm/dt/afn-currency-text.svg)](https://www.npmjs.com/package/afn-currency-text)
-[![CI / Testing](https://github.com/homayounmmdy/afn-currency-text/actions/workflows/ci.yml/badge.svg)](https://github.com/homayounmmdy/afn-currency-text/actions/workflows/ci.yml)
+[![CI / Testing](https://github.com/Laal-Community/afn-currency-text/actions/workflows/ci.yml/badge.svg)](https://github.com/Laal-Community/afn-currency-text/actions/workflows/ci.yml)
 
 ## 🚀 Why this package?
 
-In Afghan banking, invoicing, and legal documents, it is a strict requirement to write monetary amounts in words (e.g., `15,500 AFN` must be written as *"پانزده هزار و پانصد افغانی"*). 
+In Afghan banking, invoicing, and legal documents, monetary amounts are commonly written out in words (e.g., `15,500 AFN` as *"پانزده هزار و پانصد افغانی"*).
 
-While generic number-to-words packages exist, they fail for the Afghan context because:
+While generic number-to-words packages exist, they fall short for the Afghan context because:
 1. They default to Iranian Rial/Toman logic.
-2. They don't handle the specific grammar for **Afghan Afghani (AFN)**.
-3. They lack proper support for **Pashto** translations and conjunctions (like using "او" instead of "و").
-4. They don't correctly format the decimal subunit (**Puls / پول**).
+2. They don't handle the specific wording for **Afghan Afghani (AFN)**.
+3. They lack proper support for **Pashto** numbers and conjunctions (like using "او" instead of "و").
+4. They don't format the decimal subunit (**Puls / پول**).
 
-`afn-currency-text` is built specifically to solve this, ensuring 100% legal and financial compliance for Afghan documents.
+`afn-currency-text` is built specifically for this, following the formal wording used in Afghan financial and official documents. As with any tool used for legal or financial paperwork, please review the output for your specific requirements.
 
 ## ✨ Features
 
-- 🇦🇫 **Tailored for AFN:** Specifically designed for Afghan Afghani and its decimal subunit, Puls.
-- 🗣️ **Dual Language Support:** Native, grammatically correct support for both **Dari (`da`)** and **Pashto (`pa`)**.
-- 🏛️ **Legal Compliance:** Uses formal legal terminology (e.g., using "هزار" instead of spoken "زر" in Pashto).
-- 🕰️ **Legacy Compatible:** Written in pure ES3/ES5 syntax. The compiled JavaScript works flawlessly in old environments, including legacy versions of Internet Explorer (IE8+) and older Node.js versions.
-- 📦 **Zero Dependencies:** Pure TypeScript, resulting in a tiny, lightning-fast bundle.
-- 🛡️ **Fully Typed:** Ships with built-in TypeScript definitions for excellent IDE autocomplete.
+- 🇦🇫 **Tailored for AFN:** Designed for Afghan Afghani and its decimal subunit, Puls.
+- 🗣️ **Dual Language Support:** **Dari (`da`)** and **Pashto (`pa`)**.
+- 🏛️ **Formal Terminology:** Uses formal wording (e.g., "هزار" instead of spoken "زر" in Pashto).
+- 🔢 **Flexible Input:** Accepts `number`, `string` (including Persian/Arabic-Indic digits and thousands separators) and `bigint`.
+- 📏 **Up to trillions:** Supports amounts up to `999,999,999,999,999.99`.
+- 📦 **Zero Dependencies:** Pure TypeScript, resulting in a tiny bundle.
+- 🛡️ **Fully Typed:** Ships with built-in TypeScript definitions.
 
 ## 📦 Installation
 
@@ -42,12 +43,16 @@ yarn add afn-currency-text
 ```javascript
 const { numberToWords } = require('afn-currency-text');
 // or import { numberToWords } from 'afn-currency-text';
+// or import numberToWords from 'afn-currency-text';
 
 console.log(numberToWords(15500, 'da'));
 // Output: "پانزده هزار و پانصد افغانی"
 
 console.log(numberToWords(1250.75, 'da'));
 // Output: "یک هزار و دویست و پنجاه افغانی و هفتاد و پنج پول"
+
+console.log(numberToWords(1234567890123, 'da'));
+// Output: "یک تریلیون و دویست و سی و چهار میلیارد و پانصد و شصت و هفت میلیون و هشتصد و نود هزار و صد و بیست و سه افغانی"
 ```
 
 ### Basic Usage (Pashto)
@@ -55,39 +60,79 @@ console.log(numberToWords(1250.75, 'da'));
 const { numberToWords } = require('afn-currency-text');
 
 console.log(numberToWords(15500, 'pa'));
-// Output: "پنځلس هزار او پنځوسوه افغانۍ"
+// Output: "پنځلس هزار او پنځه‌سوه افغانۍ"
 
 console.log(numberToWords(2000000, 'pa'));
-// Output: "دوه ملیون افغانۍ"
+// Output: "دوه میلیون افغانۍ"
+```
+
+### String and BigInt input
+```javascript
+numberToWords('15,500.50', 'da');
+// "پانزده هزار و پانصد افغانی و پنجاه پول"
+
+numberToWords('۱۵٬۵۰۰٫۷۵', 'da'); // Persian digits, Arabic thousands separator and Persian decimal separator
+// "پانزده هزار و پانصد افغانی و هفتاد و پنج پول"
+
+numberToWords(1000000000000n, 'pa');
+// "یو ټریلیون افغانۍ"
 ```
 
 ## 📖 API Reference
 
 ### `numberToWords(amount, lang)`
 
-Converts a numerical amount into its legal word representation.
+Converts an amount into its word representation, including the currency name and puls.
 
 #### Parameters:
 | Name | Type | Description |
 | :--- | :--- | :--- |
-| `amount` | `number` | The numerical amount to convert (e.g., `15500.50`). Must be a positive number. |
+| `amount` | `number \| string \| bigint` | The amount to convert (e.g., `15500.50`, `"15,500.50"`, `15500n`). Must not be negative. |
 | `lang` | `'da' \| 'pa'` | The target language code. Use `'da'` for Dari and `'pa'` for Pashto. |
 
+#### Accepted input
+- **`number`**: non-negative, finite, and not greater than `Number.MAX_SAFE_INTEGER`.
+- **`string`**: digits with an optional decimal part, e.g. `"15500"`, `"15500.50"`. Also accepted:
+  - thousands separators `,` or `٬` (U+066C), in correct groups of three (`"1,234,567"`);
+  - Persian (`۰`–`۹`) and Arabic-Indic (`٠`–`٩`) digits;
+  - the Persian/Arabic decimal separator `٫` (U+066B);
+  - surrounding whitespace.
+
+  Signs, exponents (`"1e5"`), `".5"`, `"5."` and other formats are rejected.
+- **`bigint`**: non-negative integers.
+
+#### Maximum amount
+The largest scale word is trillion (Dari `تریلیون`, Pashto `ټریلیون`), so the maximum supported amount is **`999,999,999,999,999.99`**. Larger amounts throw a `RangeError` instead of producing incorrect words. Note that `number` values with a fractional part close to this maximum cannot be represented exactly by JavaScript; pass large amounts as a `string` or `bigint`.
+
+#### Rounding
+Amounts are rounded to **2 decimal places (puls)** using **round half-up**. Rounding is done on the decimal text of the amount, not on binary floating-point values, so `0.995` becomes `1` afghani and `1.005` becomes `1` afghani and `1` pul. For `number` input, the decimal text is JavaScript's shortest representation of the number (`String(amount)`).
+
 #### Returns:
-`string` - The formatted legal string including the currency name and decimals (puls).
+`string` - The formatted string including the currency name and decimals (puls).
 
 #### Throws:
-`Error` - If the amount is negative or `NaN`.
+| Error | When |
+| :--- | :--- |
+| `Error` | The amount is negative or `NaN` (message: `Amount must be a valid positive number.`). |
+| `Error` | A string amount is not in an accepted format. |
+| `Error` | `lang` is not a supported language (`'da'`, `'pa'`). |
+| `RangeError` | A `number` is `Infinity` or greater than `Number.MAX_SAFE_INTEGER`. |
+| `RangeError` | The amount (after rounding) exceeds `999,999,999,999,999.99`. |
+| `TypeError` | The amount is not a `number`, `string` or `bigint`. |
 
-## 🏛️ A Note on Legacy Compatibility
+## 🔤 Spelling notes (Pashto)
 
-This package is explicitly written using legacy JavaScript syntax (`var`, standard `function` declarations, no template literals, no destructuring). 
+- Hundreds from 200 to 900 are written as the digit word + Zero Width Non-Joiner (U+200C) + `سوه` (e.g. `دوه‌سوه`, `پنځه‌سوه`); 100 is `سل`.
+- Thousands use the formal `هزار` rather than the spoken `زر`.
+- Trillion is written `ټریلیون`.
 
-While modern JavaScript is great, many enterprise banking systems, legacy accounting software, and older government portals in the region still run on outdated JavaScript engines. By keeping the source code strictly ES3/ES5 compliant, we guarantee that the compiled output will run **anywhere** without requiring heavy polyfills or transpilation by the end-user.
+## 🌐 Compatibility
+
+The package is compiled to ES2020 JavaScript (CommonJS). It works in **Node.js 18+** and modern browsers (via your bundler). It is not intended for legacy engines such as Internet Explorer. `bigint` input requires an engine with BigInt support, which all supported environments have.
 
 ## 🧪 Testing
 
-The package is fully tested using Jest. To run the test suite locally:
+The package is tested using Jest. To run the test suite locally:
 
 ```bash
 npm test
@@ -95,15 +140,15 @@ npm test
 
 ## 🤝 Contributing
 
-Contributions, issues, and feature requests are welcome! 
-Feel free to check the [issues page](https://github.com/homayounmmdy/afn-currency-text/issues).
+Contributions, issues, and feature requests are welcome!
+Feel free to check the [issues page](https://github.com/Laal-Community/afn-currency-text/issues). Native speakers' reviews of Dari and Pashto wording are especially appreciated.
 
 ## 📄 License
 
-This project is licensed under the [MIT License](https://github.com/homayounmmdy/afn-currency-text/blob/main/LICENSE).
+MIT © Laal Community. See [LICENSE](https://github.com/Laal-Community/afn-currency-text/blob/main/LICENSE).
 
 ---
 
 <div align="center">
-  Made with ❤️ by <a href="https://github.com/homayounmmdy">Homayoun Mohammadi</a>
+  Made with ❤️ by <a href="https://github.com/Laal-Community">Laal Community</a>
 </div>
