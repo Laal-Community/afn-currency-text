@@ -1,0 +1,19 @@
+[
+  {
+    "name": "numberToWords (ESM, tree-shaken)",
+    "path": "dist/esm/index.js",
+    "import": "{ numberToWords }",
+    "limit": "3 kB"
+  },
+  {
+    "name": "whole library (ESM)",
+    "path": "dist/esm/index.js",
+    "import": "*",
+    "limit": "6 kB"
+  },
+  {
+    "name": "whole library (CJS)",
+    "path": "dist/cjs/index.js",
+    "limit": "6.5 kB"
+  }
+]
